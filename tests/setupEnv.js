@@ -4,3 +4,4 @@
  */
 process.env.NODE_ENV = 'test';
 process.env.DB_PATH = process.env.DB_PATH || './database/test_neocard.db';
+process.env.AI_MODE = 'mock';

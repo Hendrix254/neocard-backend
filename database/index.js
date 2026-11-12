@@ -1151,10 +1151,17 @@ class Database {
     return this.getSql('SELECT * FROM app_lessons WHERE lesson_id = ?', [lessonId]);
   }
 
-  async setAppLessonStatus(lessonId, status, updatedAt) {
+  async setAppLessonStatus(lessonId, status, updatedAt, lessonJson) {
+    if (lessonJson == null) {
+      await this.runSql(
+        'UPDATE app_lessons SET status = ?, updated_at = ? WHERE lesson_id = ?',
+        [status, updatedAt, lessonId]
+      );
+      return;
+    }
     await this.runSql(
-      'UPDATE app_lessons SET status = ?, updated_at = ? WHERE lesson_id = ?',
-      [status, updatedAt, lessonId]
+      'UPDATE app_lessons SET status = ?, lesson_json = ?, updated_at = ? WHERE lesson_id = ?',
+      [status, lessonJson, updatedAt, lessonId]
     );
   }
 

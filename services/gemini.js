@@ -40,10 +40,22 @@ async function generate(prompt) {
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt || '' }] }]
       }),
-      signal: AbortSignal.timeout(20000)
+      signal: AbortSignal.timeout(90000)
     }
   );
-  if (!response.ok) throw providerError(`Provider returned ${response.status}.`);
+  if (!response.ok) {
+    let detail = '';
+    try {
+      const payload = await response.json();
+      detail = typeof payload.error?.message === 'string' ? payload.error.message : '';
+    } catch {
+      detail = '';
+    }
+    const safe = detail.replaceAll(key, '').slice(0, 180);
+    throw providerError(
+      safe ? `Provider returned ${response.status}: ${safe}` : `Provider returned ${response.status}.`
+    );
+  }
   const payload = await response.json();
   const parts = payload.candidates?.[0]?.content?.parts || [];
   const text = parts.map((part) => part.text).filter(Boolean).join('\n');

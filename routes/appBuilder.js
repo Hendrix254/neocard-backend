@@ -53,7 +53,7 @@ router.get('/lessons/:lessonId', authenticateCaller, async (req, res) => {
 
 router.post('/lessons/:lessonId/save', authenticateCaller, async (req, res) => {
   try {
-    const data = await appBuilder.setStatus(req.params.lessonId, 'SAVED', req.builderAuth);
+    const data = await appBuilder.setStatus(req.params.lessonId, 'SAVED', req.builderAuth, req.body?.lesson);
     return res.json({ success: true, data });
   } catch (error) {
     return sendError(res, error);
@@ -62,7 +62,7 @@ router.post('/lessons/:lessonId/save', authenticateCaller, async (req, res) => {
 
 router.post('/lessons/:lessonId/publish', authenticateCaller, async (req, res) => {
   try {
-    const data = await appBuilder.setStatus(req.params.lessonId, 'PUBLISHED', req.builderAuth);
+    const data = await appBuilder.setStatus(req.params.lessonId, 'PUBLISHED', req.builderAuth, req.body?.lesson);
     return res.json({ success: true, data });
   } catch (error) {
     return sendError(res, error);

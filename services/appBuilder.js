@@ -47,6 +47,9 @@ function present(row) {
 
 class AppBuilder {
   async createLesson(input, auth) {
+    if (input.lesson && typeof input.lesson === 'object') {
+      return this.storeLesson(input, auth, 'DRAFT');
+    }
     const completion = await ultraAi.complete({
       tenant_id: input.tenant_id,
       user_id: input.user_id,
@@ -77,13 +80,46 @@ class AppBuilder {
     return present(row);
   }
 
-  async setStatus(lessonId, status, auth) {
+  async setStatus(lessonId, status, auth, lessonDocument) {
     const row = await database.getAppLesson(lessonId);
     if (!row) throw new AppBuilderError(404, 'Lesson not found.', 'LESSON_NOT_FOUND');
     await licenseServer.validate({ tenant_id: row.tenant_id, user_id: row.user_id, action: 'check' }, auth);
     const updatedAt = new Date().toISOString();
-    await database.setAppLessonStatus(lessonId, status, updatedAt);
-    return present({ ...row, status, updated_at: updatedAt });
+    const lessonJson = lessonDocument && typeof lessonDocument === 'object'
+      ? JSON.stringify(lessonDocument)
+      : null;
+    await database.setAppLessonStatus(lessonId, status, updatedAt, lessonJson);
+    const lesson = lessonJson ? JSON.parse(lessonJson) : JSON.parse(row.lesson_json);
+    return present({
+      ...row,
+      status,
+      lesson_json: JSON.stringify(lesson),
+      updated_at: updatedAt
+    });
+  }
+
+  async storeLesson(input, auth, status) {
+    const tenantId = String(input.tenant_id || '').trim();
+    const userId = String(input.user_id || '').trim();
+    const role = String(input.role || '').trim();
+    if (!tenantId || !userId || !role) {
+      throw new AppBuilderError(400, 'tenant_id, user_id, and role are required.', 'MISSING_FIELD');
+    }
+    await licenseServer.validate({ tenant_id: tenantId, user_id: userId, action: 'check' }, auth);
+    const now = new Date().toISOString();
+    const lesson = {
+      lesson_id: generateId('les'),
+      tenant_id: tenantId,
+      user_id: userId,
+      role,
+      status,
+      lesson_json: JSON.stringify(input.lesson),
+      source: 'app_builder',
+      created_at: now,
+      updated_at: now
+    };
+    await database.insertAppLesson(lesson);
+    return present(lesson);
   }
 }
 
