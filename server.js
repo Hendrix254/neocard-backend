@@ -77,6 +77,7 @@ app.use('/v1', require('./routes/templates'));
 app.use('/v1/ai', require('./routes/ultraAi'));
 app.use('/v1/app-builder', require('./routes/appBuilder'));
 app.use('/v1/homework', require('./routes/homework'));
+app.use('/v1/smartbook', require('./routes/smartbook'));
 
 // Sponsor Analytics and Analytics V1 share one event record
 app.use('/v1/analytics', require('./routes/analytics'));

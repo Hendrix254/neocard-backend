@@ -62,6 +62,7 @@ app.use('/v1', require('../routes/templates'));
 app.use('/v1/ai', require('../routes/ultraAi'));
 app.use('/v1/app-builder', require('../routes/appBuilder'));
 app.use('/v1/homework', require('../routes/homework'));
+app.use('/v1/smartbook', require('../routes/smartbook'));
 
 // 404 handler
 app.use('*', (req, res) => {

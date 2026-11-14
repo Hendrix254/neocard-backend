@@ -671,6 +671,33 @@ class Database {
       )
     `);
 
+    await this.addColumnIfMissing('users', 'pin_hash', 'TEXT');
+    await this.execSql(`
+      CREATE TABLE IF NOT EXISTS smartbook_sessions (
+        session_id TEXT PRIMARY KEY,
+        tenant_id TEXT NOT NULL,
+        user_id TEXT NOT NULL,
+        role TEXT NOT NULL,
+        device_id TEXT NOT NULL,
+        expires_at INTEGER NOT NULL,
+        revoked INTEGER NOT NULL DEFAULT 0
+      )
+    `);
+    await this.execSql(`
+      CREATE TABLE IF NOT EXISTS smartbook_events (
+        tenant_id TEXT NOT NULL,
+        user_id TEXT NOT NULL,
+        event_id TEXT NOT NULL,
+        lesson_id TEXT NOT NULL,
+        lesson_version TEXT NOT NULL,
+        type TEXT NOT NULL,
+        payload_json TEXT NOT NULL,
+        fingerprint TEXT NOT NULL,
+        server_time TEXT NOT NULL,
+        PRIMARY KEY (tenant_id, user_id, event_id)
+      )
+    `);
+
     await this.backfillDeviceApiKeys();
     console.log('Database migrations applied');
   }

@@ -124,3 +124,59 @@ Creating a lesson calls the Core with module `app_builder`. In live mode `source
 `POST /v1/app-builder/lessons/:lessonId/publish`
 
 Opening, saving, and publishing a lesson that already exists checks the school license and does not make another AI call.
+
+## 6. SmartBook Offline
+
+Accounts are existing users with a seat on the school licence. An admin key enrolls the account and sets the PIN. The learner and teacher then use a session token.
+
+Server setup. On startup the API adds `users.pin_hash`, `smartbook_sessions`, and `smartbook_events` to the existing database. No separate migration command is required. Set `SMARTBOOK_SESSION_SECRET` to at least 32 bytes, then restart the API. The Ultra AI Core, App Builder, and Backup routes stay as they are. Maya keeps the offline queue on the device and sends it to `POST /v1/smartbook/sync` when the connection returns.
+
+`POST /v1/smartbook/admin/enroll` with `x-api-key`
+
+```json
+{
+  "school_id": "SCHOOL-GREENFIELD",
+  "user_id": "student-1",
+  "role": "student",
+  "pin": "2468"
+}
+```
+
+`POST /v1/smartbook/login`
+
+```json
+{
+  "school_id": "SCHOOL-GREENFIELD",
+  "student_id": "student-1",
+  "pin": "2468",
+  "device_id": "tablet-1"
+}
+```
+
+`password` is accepted in place of `pin`. The reply contains `data.token`. Send it as `Authorization: Bearer`.
+
+`GET /v1/smartbook/lessons` lists published lessons for that school. `lesson_ref` is the permanent lesson id. `version` is the hash of the published package.
+
+`GET /v1/smartbook/lessons/:lessonId` returns that package.
+
+`POST /v1/smartbook/sync` with a student token:
+
+```json
+{
+  "events": [
+    {
+      "event_id": "evt-1",
+      "lesson_id": "les_example",
+      "lesson_version": "the version from the package",
+      "type": "answer",
+      "payload": { "score": 7 }
+    }
+  ]
+}
+```
+
+Each result is `STORED`, `ALREADY_STORED`, or `CONFLICT`. A changed lesson version returns `LESSON_VERSION_MISMATCH`. Batches are 1 to 50 events. Types are `answer`, `pretest`, `posttest`, and `progress`.
+
+`GET /v1/smartbook/progress` returns the signed-in learner's stored events.
+
+`GET /v1/smartbook/teacher/results` returns the stored events for that teacher's school. A student token is rejected.
