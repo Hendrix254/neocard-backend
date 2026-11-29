@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database');
 const ultraAi = require('../services/ultraAi');
+const homeworkReview = require('../services/homeworkReview');
 
 async function authenticateCaller(req, res, next) {
   const apiKey = req.headers['x-api-key'] || req.headers['authorization']?.replace('Bearer ', '');
@@ -44,6 +45,32 @@ router.post('/review', authenticateCaller, async (req, res) => {
       module: 'homework',
       prompt
     }, req.homeworkAuth);
+    return res.status(200).json({ success: true, data });
+  } catch (error) {
+    return res.status(error.status || 500).json({
+      success: false,
+      code: error.code || 'HOMEWORK_ERROR',
+      message: error.message
+    });
+  }
+});
+
+router.post('/reviews', authenticateCaller, async (req, res) => {
+  try {
+    const data = await homeworkReview.saveApproved(req.body || {}, req.homeworkAuth);
+    return res.status(201).json({ success: true, data });
+  } catch (error) {
+    return res.status(error.status || 500).json({
+      success: false,
+      code: error.code || 'HOMEWORK_ERROR',
+      message: error.message
+    });
+  }
+});
+
+router.get('/reviews/:reviewId', authenticateCaller, async (req, res) => {
+  try {
+    const data = await homeworkReview.read(req.params.reviewId, req.homeworkAuth);
     return res.status(200).json({ success: true, data });
   } catch (error) {
     return res.status(error.status || 500).json({

@@ -684,6 +684,22 @@ class Database {
       )
     `);
     await this.execSql(`
+      CREATE TABLE IF NOT EXISTS homework_reviews (
+        review_id TEXT PRIMARY KEY,
+        tenant_id TEXT NOT NULL,
+        user_id TEXT NOT NULL,
+        teacher_id TEXT,
+        usage_id TEXT,
+        subject TEXT,
+        lesson TEXT,
+        submission TEXT,
+        score TEXT NOT NULL,
+        feedback TEXT NOT NULL,
+        teacher_approved INTEGER NOT NULL,
+        created_at TEXT NOT NULL
+      )
+    `);
+    await this.execSql(`
       CREATE TABLE IF NOT EXISTS smartbook_events (
         tenant_id TEXT NOT NULL,
         user_id TEXT NOT NULL,

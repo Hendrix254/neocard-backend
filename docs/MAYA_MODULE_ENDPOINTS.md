@@ -1,6 +1,6 @@
 # NeoCampus module endpoints for Maya
 
-Base URL while this backend is running locally: `http://127.0.0.1:4000`.
+Base URL while this backend is running locally: `http://127.0.0.1:3000`.
 
 Send the existing admin API key in the `x-api-key` header. A device key works only for a school that device is linked to. A sponsor key is rejected. Every school call needs an active license.
 
@@ -43,7 +43,11 @@ This calls the Core with module `homework`. There is no separate homework AI.
 }
 ```
 
-`submission` is required. `subject` and `lesson` are optional and are sent with the submission.
+`submission` is required. `subject` and `lesson` are optional and are sent with the submission. This response is the draft. It is not stored.
+
+`POST /v1/homework/reviews` stores the teacher-approved score. `teacher_approved` must be `true`. `tenant_id`, `user_id`, and `score` are required. `feedback`, `teacher_id`, `usage_id`, `subject`, `lesson`, and `submission` are optional. The `usage_id` is the `id` returned by the review draft.
+
+`GET /v1/homework/reviews/:reviewId` returns that saved row. A device key can read it only for a school that device is linked to. A sponsor key is rejected. There is no class on this row, and a card scan does not open pending homework.
 
 ## 2. Sponsor / 7-Layer Proof Engine
 

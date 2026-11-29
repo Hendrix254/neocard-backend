@@ -1,0 +1,261 @@
+{
+  "core": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "aiu_1795811876740_5924ae03",
+        "tenant_id": "SCHOOL-SMARTBOOK-LOCAL",
+        "user_id": "sb-teacher-local",
+        "role": "teacher",
+        "module": "lesson",
+        "use_case": "lesson",
+        "source": "gemini",
+        "result": "Students will compare and order unit fractions by plotting them on a number line and using inequality symbols (<, >, =) to demonstrate that fractions with larger denominators repre\u2026",
+        "cost": 0.001806,
+        "input_tokens": 12,
+        "output_tokens": 521
+      }
+    }
+  },
+  "usage": {
+    "status": 200,
+    "row": {
+      "id": "aiu_1795811876740_5924ae03",
+      "module": "lesson",
+      "use_case": "lesson",
+      "provider_status": "SUCCESS",
+      "input_tokens": 12,
+      "output_tokens": 521,
+      "cost": 0.001806,
+      "error": null,
+      "created_at": "2026-11-27T20:37:56.740Z"
+    }
+  },
+  "core_sponsor": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "code": "UNAUTHORIZED",
+      "message": "Authentication required."
+    }
+  },
+  "create": {
+    "status": 201,
+    "lesson_id": "les_1795811895007_380c3446",
+    "source": "gemini",
+    "status_field": "DRAFT"
+  },
+  "save": {
+    "status": 200,
+    "lesson_status": "SAVED",
+    "code": null
+  },
+  "publish": {
+    "status": 200,
+    "lesson_status": "PUBLISHED"
+  },
+  "retrieve": {
+    "status": 200,
+    "lesson_status": "PUBLISHED",
+    "source": "gemini"
+  },
+  "backup": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "backup_id": "bak_1795811895043_593d04ed",
+        "tenant_id": "SCHOOL-SMARTBOOK-LOCAL",
+        "backup_type": "MANUAL",
+        "status": "SUCCESS",
+        "size_bytes": 675840,
+        "version": 2,
+        "repository_ref": "database/backups/bak_1795811895043_593d04ed.db",
+        "checksum": "8f35500407291b731f0968f439bec6977c7e6955803a6836b6cee64f38f2f8b9",
+        "created_at": "2026-11-27T20:38:15.043Z"
+      }
+    }
+  },
+  "backup_get": {
+    "status": 200,
+    "checksum_match": true,
+    "status_field": "SUCCESS"
+  },
+  "restore": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "restore_id": "rst_1795811895068_5aa33fca",
+        "backup_id": "bak_1795811895043_593d04ed",
+        "tenant_id": "SCHOOL-SMARTBOOK-LOCAL",
+        "status": "SUCCESS",
+        "repository_ref": "database/restores/bak_1795811895043_593d04ed.db",
+        "checksum": "8f35500407291b731f0968f439bec6977c7e6955803a6836b6cee64f38f2f8b9"
+      }
+    }
+  },
+  "live_after_restore": {
+    "status": 200,
+    "lesson_status": "PUBLISHED",
+    "lesson_id": "les_1795811895007_380c3446"
+  },
+  "quota": [
+    {
+      "label": "to_80",
+      "status": 200,
+      "warning": "WARNING_80",
+      "percent": 80,
+      "code": null
+    },
+    {
+      "label": "to_90",
+      "status": 200,
+      "warning": "WARNING_90",
+      "percent": 90,
+      "code": null
+    },
+    {
+      "label": "past_100",
+      "status": 403,
+      "warning": null,
+      "code": "QUOTA_FULL",
+      "message": "Student storage quota is full."
+    }
+  ],
+  "template": {
+    "status": 503,
+    "code": "B2_NOT_CONFIGURED",
+    "message": "Backblaze B2 is not configured.",
+    "checksum": null,
+    "template_id": null
+  },
+  "sponsor_summary": {
+    "status": 403,
+    "body": {
+      "success": false,
+      "code": "TENANT_FORBIDDEN",
+      "message": "This credential cannot read that school."
+    }
+  },
+  "sponsor_event": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "event_id": "mou-sponsor-27nov-1",
+        "tenant_id": "SCHOOL-SMARTBOOK-LOCAL",
+        "event_type": "sponsor_interaction",
+        "module": "sponsor",
+        "timestamp": "2026-11-27T20:38:15.103Z"
+      }
+    }
+  },
+  "sponsor_duplicate": {
+    "status": 409,
+    "body": {
+      "success": false,
+      "code": "DUPLICATE_EVENT",
+      "message": "This event_id was already recorded."
+    }
+  },
+  "analytics_event": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "event_id": "mou-evt-27nov-1",
+        "tenant_id": "SCHOOL-SMARTBOOK-LOCAL",
+        "event_type": "lesson_completed",
+        "module": "smartbook",
+        "timestamp": "2026-11-27T20:38:15.113Z"
+      }
+    }
+  },
+  "analytics_duplicate": {
+    "status": 409,
+    "body": {
+      "success": false,
+      "code": "DUPLICATE_EVENT",
+      "message": "This event_id was already recorded."
+    }
+  },
+  "summary": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "period": {
+          "from": null,
+          "to": null
+        },
+        "tenant_id": "SCHOOL-SMARTBOOK-LOCAL",
+        "active_users": 1,
+        "events": 3,
+        "lessons_opened": 0,
+        "lessons_completed": 2,
+        "submissions": 0,
+        "content_generated": 0,
+        "sponsor_interactions": 1,
+        "module_breakdown": {
+          "smartbook": 2,
+          "sponsor": 1
+        }
+      }
+    }
+  },
+  "proof": {
+    "status": 200,
+    "layers": {
+      "verified_participation": {
+        "supported": true,
+        "count": 0,
+        "missing": null
+      },
+      "repeat_engagement": {
+        "supported": true,
+        "count": 0,
+        "missing": null
+      },
+      "cross_channel_journey": {
+        "supported": false,
+        "count": 0,
+        "missing": [
+          "channel",
+          "shared_person_id"
+        ]
+      },
+      "educational_engagement": {
+        "supported": true,
+        "count": 2,
+        "missing": null
+      },
+      "offline_to_online_impact": {
+        "supported": false,
+        "count": 0,
+        "missing": [
+          "channel",
+          "offline_source"
+        ]
+      },
+      "verified_outcomes": {
+        "supported": false,
+        "count": 0,
+        "missing": [
+          "outcome_type",
+          "verified_result"
+        ]
+      },
+      "long_term_sponsor_impact": {
+        "supported": false,
+        "count": 0,
+        "missing": [
+          "sponsor_id",
+          "period",
+          "shared_person_id"
+        ]
+      }
+    }
+  }
+}

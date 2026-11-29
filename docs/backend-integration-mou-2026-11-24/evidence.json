@@ -1,0 +1,84 @@
+{
+  "lesson": {
+    "status": 200,
+    "lesson_id": "les_1795811895007_380c3446",
+    "status_field": "PUBLISHED",
+    "source": "gemini",
+    "tenant_id": "SCHOOL-SMARTBOOK-LOCAL"
+  },
+  "license": {
+    "status": 200,
+    "tenant_id": "SCHOOL-SMARTBOOK-LOCAL",
+    "body_keys": [
+      "success",
+      "data"
+    ],
+    "snippet": {
+      "tenant_id": "SCHOOL-SMARTBOOK-LOCAL",
+      "school_name": "SmartBook Local School",
+      "license_status": "ACTIVE",
+      "seat_limit": 20,
+      "status": null
+    }
+  },
+  "seats": {
+    "status": 200,
+    "tenant_id": "SCHOOL-SMARTBOOK-LOCAL",
+    "seat_limit": 20,
+    "active_seats": 2
+  },
+  "sponsor": {
+    "status": 403,
+    "code": "TENANT_FORBIDDEN",
+    "message": "This credential cannot read that school."
+  },
+  "event": {
+    "status": 201,
+    "event_id": "mou-integration-28nov-1",
+    "code": null
+  },
+  "summary": {
+    "status": 200,
+    "data": {
+      "period": {
+        "from": null,
+        "to": null
+      },
+      "tenant_id": "SCHOOL-SMARTBOOK-LOCAL",
+      "active_users": 1,
+      "events": 4,
+      "lessons_opened": 0,
+      "lessons_completed": 3,
+      "submissions": 0,
+      "content_generated": 0,
+      "sponsor_interactions": 1,
+      "module_breakdown": {
+        "smartbook": 3,
+        "sponsor": 1
+      }
+    }
+  },
+  "review": {
+    "status": 200,
+    "id": "aiu_1795814584470_2ec98971",
+    "source": "gemini",
+    "module": "homework",
+    "code": null,
+    "message": null
+  },
+  "saved": {
+    "status": 201,
+    "review_id": "hwr_1795814640363_501e72dd",
+    "score": 8,
+    "teacher_approved": true,
+    "usage_id": "aiu_1795814584470_2ec98971"
+  },
+  "reopened": {
+    "status": 200,
+    "review_id": "hwr_1795814640363_501e72dd",
+    "score": 8,
+    "feedback": "Approved. The comparison is correct.",
+    "tenant_id": "SCHOOL-SMARTBOOK-LOCAL",
+    "user_id": "sb-student-local"
+  }
+}
