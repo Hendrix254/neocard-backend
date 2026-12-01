@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 3000;
 
 // Security middleware
 app.use(helmet());
-const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:3000,http://localhost:8080,http://127.0.0.1:8080,http://localhost:5199';
+const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:3000,http://localhost:8080,http://127.0.0.1:8080';
 app.use(cors({
   origin: corsOrigin.split(',').map((item) => item.trim()).filter(Boolean),
   credentials: true
