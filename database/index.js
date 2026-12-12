@@ -940,16 +940,17 @@ class Database {
     });
   }
 
-  async validateApiKey(apiKey) {
+    async validateApiKey(apiKey) {
     const sql = 'SELECT * FROM api_keys WHERE api_key = ? AND active = 1';
-    
+
     return new Promise((resolve, reject) => {
       this.db.get(sql, [apiKey], (err, row) => {
         if (err) {
           reject(err);
-        } else {
-          resolve(row);
+          return;
         }
+
+        resolve(row || null);
       });
     });
   }

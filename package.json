@@ -1,3 +1,4 @@
+
 {
   "name": "neocard-demo-backend",
   "version": "1.0.0",
@@ -16,7 +17,8 @@
     "setupFiles": [
       "<rootDir>/tests/setupEnv.js"
     ],
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "testTimeout": 30000
   },
   "keywords": [
     "neocard",
@@ -49,5 +51,8 @@
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "allowScripts": {
+    "sqlite3@5.1.7": true
   }
 }

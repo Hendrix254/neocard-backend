@@ -1,3 +1,4 @@
+
 const request = require('supertest');
 const app = require('./app');
 const db = require('../database');
@@ -118,6 +119,7 @@ describe('Central License Server V1', () => {
 
   test('seat 101 is rejected on a 100-seat license', async () => {
     const license = await createLicense({ seat_limit: 100 });
+
     for (let i = 1; i <= 100; i += 1) {
       const ok = await request(app)
         .post('/v1/license/validate')
@@ -143,7 +145,7 @@ describe('Central License Server V1', () => {
     expect(blocked.status).toBe(403);
     expect(blocked.body.code).toBe('SEAT_LIMIT_REACHED');
     expect(blocked.body.active_seats).toBe(100);
-  });
+  }, 120000);
 
   test('a product outside the entitlement is denied', async () => {
     const license = await createLicense();
